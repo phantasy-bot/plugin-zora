@@ -1,0 +1,21 @@
+{
+  "name": "@phantasy/plugin-zora",
+  "version": "2.0.0",
+  "description": "Zora publishing and creator-monetization plugin for Phantasy.",
+  "displayName": "Zora",
+  "workspace": "business",
+  "extensionKind": "integration",
+  "adminSurface": {
+    "tabId": "zora",
+    "label": "Zora",
+    "section": "business",
+    "workspace": "business",
+    "kind": "generic",
+    "keywords": [
+      "zora",
+      "creator",
+      "collectibles",
+      "publishing"
+    ]
+  }
+}

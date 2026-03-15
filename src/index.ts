@@ -1,27 +1,42 @@
-import { BasePlugin, PluginManifest, PluginTool } from "@phantasy/core";
+import { BasePlugin, type PluginTool } from "@phantasy/agent/plugins";
 
-export class UzoraPlugin extends BasePlugin {
-  readonly name = "zora";
-  readonly version = "1.0.0";
+export class ZoraPlugin extends BasePlugin {
+  name = "zora";
+  version = "2.0.0";
+  description = "Zora publishing and creator-monetization plugin for Phantasy.";
 
-  getManifest(): PluginManifest {
-    return {
-      name: this.name,
-      version: this.version,
-      description: "zora plugin for Phantasy",
-      author: "Phantasy",
-      license: "BUSL-1.1",
-      repository: "https://github.com/phantasy-bot/plugin-zora",
-    };
-  }
+  protected displayName = "Zora";
+  protected category = "creator";
+  protected tags = ["zora","creator","collectibles","publishing"];
+  protected permissions = ["internet"];
+  protected workspace = "business" as const;
+  protected extensionKind = "integration" as const;
+  protected adminSurface =   {
+    "tabId": "zora",
+    "label": "Zora",
+    "section": "business",
+    "workspace": "business",
+    "kind": "generic",
+    "keywords": [
+      "zora",
+      "creator",
+      "collectibles",
+      "publishing"
+    ]
+  } as const;
+  protected configSchema =   {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  };
 
   getTools(): PluginTool[] {
     return [];
   }
-
-  async initialize(): Promise<void> {
-    console.log("[UzoraPlugin] Initialized");
-  }
 }
 
-export default UzoraPlugin;
+export default ZoraPlugin;
